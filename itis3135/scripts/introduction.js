@@ -360,7 +360,15 @@ function addBackgroundItem(list, heading, value) {
     return item;
 }
 
-function renderFooterLinks(links) {
+async function renderFooterLinks(links) {
+    await courseComponentsReady;
+    const profileLinks = document.getElementById("profile-links");
+    if (!profileLinks) {
+        return;
+    }
+
+    profileLinks.replaceChildren();
+    
     const profileLinks = document.getElementById("profile-links");
     profileLinks.replaceChildren();
 
